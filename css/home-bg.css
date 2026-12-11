@@ -1,0 +1,49 @@
+/* ============================================================
+   首页浅色纯底（#F0F1F5）可读性适配
+   ------------------------------------------------------------
+   背景色本身由主题配置 index_img: '#F0F1F5' 提供，
+   本文件只负责：关掉为深色头图加的黑色遮罩，
+   并把原本为「白字压图」设计的浅色文字改成深色，
+   否则近白底上的白字几乎看不见。
+   作用范围全部限定在 .full_page（仅首页），不影响文章页/404 页。
+   ============================================================ */
+
+/* 1) 关闭头图区域的半透明黑遮罩（mask: header: true 会注入的 :before 层）
+      不关的话 #F0F1F5 会被 rgba(0,0,0,.3) 压暗成灰色 */
+#page-header.full_page:before {
+  display: none !important;
+}
+
+/* 2) 首页大标题：深色 + 去掉深色投影 */
+#page-header.full_page #site-title {
+  color: #2B3138 !important;
+  text-shadow: none !important;
+}
+
+/* 3) 副标题：次级灰 */
+#page-header.full_page #site-subtitle {
+  color: #57606A !important;
+  text-shadow: none !important;
+}
+
+/* 4) 导航栏（站点名 / 菜单项 / 移动端汉堡按钮） */
+#page-header.full_page #nav #blog-info,
+#page-header.full_page #nav a,
+#page-header.full_page #nav span.site-page,
+#page-header.full_page #nav #toggle-menu {
+  color: #4C4948 !important;
+  text-shadow: none !important;
+}
+
+#page-header.full_page #nav a:hover,
+#page-header.full_page #nav span.site-page:hover,
+#page-header.full_page #nav #blog-info:hover,
+#page-header.full_page #nav #toggle-menu:hover {
+  color: #49B1F5 !important;
+}
+
+/* 5) 底部下滑箭头 */
+#page-header.full_page #scroll-down .scroll-down-effects {
+  color: #4C4948 !important;
+  text-shadow: none !important;
+}

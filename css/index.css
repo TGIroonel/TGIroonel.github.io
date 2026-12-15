@@ -3898,7 +3898,8 @@ figure.highlight pre .javascript .function {
   animation: more-btn-move 1s infinite;
 }
 #aside-content .card-announcement .item-headline i {
-  color: #f00;
+/* 跟随主题默认字体色：浅色 #4C4948，深色模式由 --font-color 自动切换 */
+  color: var(--font-color);
 }
 .avatar-img {
   overflow: hidden;
